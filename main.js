@@ -286,16 +286,86 @@ function initScrollReveals() {
 
 // Headers & lines
 function initSectionHeaders() {
+  // Prevent double-animation on section headers by removing .reveal from the header container
   document.querySelectorAll('.sec-label').forEach(label => {
-    gsap.fromTo(label, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: label, start: 'top 88%', once: true } });
+    const parent = label.parentElement;
+    if (parent && parent.classList.contains('reveal')) {
+      parent.classList.remove('reveal');
+      gsap.set(parent, { opacity: 1, y: 0 });
+    }
   });
-  document.querySelectorAll('.sec-div').forEach(div => {
-    gsap.fromTo(div, { width: 0 }, { width: 60, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: div, start: 'top 88%', once: true } });
+
+  // Staggered text entrance for each header block
+  document.querySelectorAll('.sec-label').forEach(label => {
+    const parent = label.parentElement;
+    const title = parent ? parent.querySelector('h2') : null;
+    const desc = parent ? parent.querySelector('p') : null;
+    const div = parent ? parent.querySelector('.sec-div') : null;
+    
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: label,
+        start: 'top 88%',
+        once: true
+      }
+    });
+
+    timeline.fromTo(label, 
+      { opacity: 0, y: 20 }, 
+      { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }
+    );
+
+    if (div) {
+      timeline.fromTo(div, 
+        { width: 0 }, 
+        { width: 60, duration: 0.6, ease: 'power3.out' }, 
+        '-=0.4'
+      );
+    }
+
+    if (title) {
+      timeline.fromTo(title, 
+        { opacity: 0, y: 30 }, 
+        { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 
+        '-=0.4'
+      );
+    }
+
+    if (desc) {
+      timeline.fromTo(desc, 
+        { opacity: 0, y: 20 }, 
+        { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 
+        '-=0.5'
+      );
+    }
   });
+
+  // Fallback animation for standalone headings/texts inside main or sections (e.g. not matched above)
+  document.querySelectorAll('section h2:not(.sec-label + h2):not(.sec-div + h2), main h2:not(.sec-label + h2):not(.sec-div + h2)').forEach(heading => {
+    if (heading.closest('.reveal-left') || heading.closest('.reveal-right') || heading.closest('.reveal')) {
+      return;
+    }
+    gsap.fromTo(heading, 
+      { opacity: 0, y: 30 }, 
+      { 
+        opacity: 1, 
+        y: 0, 
+        duration: 0.8, 
+        ease: 'power3.out', 
+        scrollTrigger: { 
+          trigger: heading, 
+          start: 'top 88%', 
+          once: true 
+        } 
+      }
+    );
+  });
+
   document.querySelectorAll('.gold-line').forEach(line => {
     gsap.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'power2.inOut', scrollTrigger: { trigger: line, start: 'top 88%', once: true } });
   });
 }
+
 
 // Navbar effects
 function initNavbarEffects() {

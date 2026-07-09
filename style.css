@@ -1,20 +1,25 @@
+
 /* ==========================================================================
    NEAT Construction & Hospitality Services
    Global Stylesheet - style.css
    ========================================================================== */
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
+
 html {
   scroll-behavior: smooth;
 }
+
 /* Hide scrollbars globally on all browsers for all elements */
 html, body, * {
   scrollbar-width: none !important;
   -ms-overflow-style: none !important;
 }
+
 *::-webkit-scrollbar,
 html::-webkit-scrollbar,
 body::-webkit-scrollbar,
@@ -24,6 +29,7 @@ body::-webkit-scrollbar,
   height: 0 !important;
   background: transparent !important;
 }
+
 :root {
   --gold: #D4AF37;
   --gold-light: #E8C84A;
@@ -37,6 +43,7 @@ body::-webkit-scrollbar,
   --border-color: rgba(17, 17, 17, .08);
   --tr: all 0.4s cubic-bezier(.25, .46, .45, .94);
 }
+
 html.dark {
   --matte: #111111;
   --charcoal: #1E1E1E;
@@ -46,6 +53,7 @@ html.dark {
   --text-muted: rgba(229, 229, 229, .6);
   --border-color: rgba(212, 175, 55, .15);
 }
+
 body {
   background-color: var(--matte);
   color: var(--text-main);
@@ -67,8 +75,6 @@ body {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
-
-
 
 /* Loader */
 #ploader {
@@ -93,41 +99,26 @@ body {
   to { transform: rotate(360deg); }
 }
 
-/* Scroll Reveal */
+/* Scroll Reveal (GSAP Managed) */
 .reveal {
   opacity: 0;
   transform: translateY(40px);
-  transition: opacity 0.8s cubic-bezier(.25, .46, .45, .94), transform 0.8s cubic-bezier(.25, .46, .45, .94);
-}
-.reveal.active {
-  opacity: 1;
-  transform: none;
 }
 .reveal-left {
   opacity: 0;
   transform: translateX(-50px);
-  transition: opacity 0.9s cubic-bezier(.25, .46, .45, .94), transform 0.9s cubic-bezier(.25, .46, .45, .94);
-}
-.reveal-left.active {
-  opacity: 1;
-  transform: none;
 }
 .reveal-right {
   opacity: 0;
   transform: translateX(50px);
-  transition: opacity 0.9s cubic-bezier(.25, .46, .45, .94), transform 0.9s cubic-bezier(.25, .46, .45, .94);
 }
-.reveal-right.active {
-  opacity: 1;
-  transform: none;
-}
+
 .rd1 { transition-delay: .1s; }
 .rd2 { transition-delay: .2s; }
 .rd3 { transition-delay: .3s; }
 .rd4 { transition-delay: .4s; }
 .rd5 { transition-delay: .5s; }
 
-/* Navbar Capsule Floating Glass look - White Colored */
 #navbar {
   position: fixed;
   top: 20px;
@@ -145,6 +136,7 @@ body {
   -webkit-backdrop-filter: blur(25px);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
 }
+
 #navbar.scrolled {
   top: 10px;
   width: 88%;
@@ -152,6 +144,7 @@ body {
   border-color: rgba(17, 17, 17, 0.08);
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
 }
+
 html.dark #navbar {
   background: rgba(255, 255, 255, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.5);
