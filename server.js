@@ -44,12 +44,20 @@ app.get('/sitemap.xml', (req, res) => {
   
   res.header('Content-Type', 'application/xml');
   res.send(`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://${domain}/</loc>
-    <lastmod>2026-06-30</lastmod>
+    <lastmod>2026-07-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://${domain}/favicon.png</image:loc>
+      <image:title>NEAT Construction &amp; Hospitality Services Logo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://${domain}/favicon.ico</image:loc>
+      <image:title>NEAT Construction &amp; Hospitality Services Favicon</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://${domain}/about.html</loc>
