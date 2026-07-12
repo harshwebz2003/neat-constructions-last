@@ -22,10 +22,25 @@ if (!fs.existsSync(UPLOADS_DIR)) {
 
 app.use(cors());
 
-// 301 Redirect from neatqatar.com to www.neat-construction.com
+// 301 Redirect from neatqatar.com to www.neat-construction.com (excluding crawler, sitemap, and branding assets)
 app.use((req, res, next) => {
   const host = req.get('host') || '';
   if (host.includes('neatqatar.com')) {
+    const bypassPaths = [
+      '/robots.txt',
+      '/sitemap.xml',
+      '/sitemap-neatqatar.xml',
+      '/site.webmanifest',
+      '/favicon.ico',
+      '/favicon.png',
+      '/favicon-16.png',
+      '/favicon-32.png',
+      '/favicon-192.png',
+      '/apple-touch-icon.png'
+    ];
+    if (bypassPaths.includes(req.path)) {
+      return next();
+    }
     return res.redirect(301, `https://www.neat-construction.com${req.originalUrl}`);
   }
   next();
