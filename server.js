@@ -34,6 +34,12 @@ app.use((req, res, next) => {
 app.use(bodyParser.json({ limit: '50mb' }));
 app.use(bodyParser.urlencoded({ limit: '50mb', extended: true }));
 
+// Serve site.webmanifest with correct MIME type for Google favicon crawler
+app.get('/site.webmanifest', (req, res) => {
+  res.header('Content-Type', 'application/manifest+json');
+  res.sendFile(path.join(__dirname, 'site.webmanifest'));
+});
+
 // Dynamic sitemap.xml for multiple domains (neatqatar.com and neatconstruction.com)
 app.get('/sitemap.xml', (req, res) => {
   const host = req.get('host') || 'www.neat-construction.com';
