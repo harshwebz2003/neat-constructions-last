@@ -33,11 +33,11 @@ function hidePreloader() {
   }
 }
 
-// Trigger preloader hide once the logo animation has finished or instantly if skipped
+// Trigger preloader hide after 2.5 seconds or instantly if skipped
 document.addEventListener('DOMContentLoaded', () => {
   const loader = document.getElementById('ploader');
   if (loader && loader.style.display !== 'none') {
-    setTimeout(hidePreloader, 3500); // logo animation (3.1s) plus a short hold
+    setTimeout(hidePreloader, 2500);
   } else {
     hidePreloader(); // Hide and initialize immediately
   }
