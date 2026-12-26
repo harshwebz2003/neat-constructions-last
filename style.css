@@ -1182,57 +1182,30 @@ img[loading="lazy"] { content-visibility: auto; }
 html, body { overflow-x: hidden; max-width: 100vw; }
 section, footer, header, nav { overflow-x: hidden; }
 
-/* Logo styling across all pages - preserve circular shape and aspect ratio with 3D gold finish */
-img[src*="Logo.png"], 
-img[src*="Logo_new"], 
-img[alt*="Logo"], 
-img[alt*="NEAT Logo"],
-.nav-logo img,
-.logo-img {
-  object-fit: cover !important;
-  border-radius: 50% !important;
-  aspect-ratio: 1 / 1 !important;
-  border: 1.5px solid rgba(212, 175, 55, 0.6) !important;
-  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25) !important;
-  filter: drop-shadow(0 2px 5px rgba(212, 175, 55, 0.3)) contrast(1.1) brightness(1.05) !important;
-}
+/* NEAT logo: black artwork, turned white on dark backgrounds */
+.neat-logo { display: block; width: auto; max-width: none; }
+#navbar .neat-logo { height: 26px; }          /* navbar is white in both themes -> black logo */
+footer .neat-logo { height: 66px; }
+html.dark footer .neat-logo { filter: brightness(0) invert(1); }
+#ploader .neat-logo { width: 54px; height: auto; filter: brightness(0) invert(1); }
+@media (max-width: 1023px) { #navbar .neat-logo { height: 22px; } }
 
-#navbar img[src*="Logo.png"],
-#navbar img[alt*="Logo"],
-#navbar img[alt*="NEAT Construction"] {
-  height: 48px !important;
-  width: 48px !important;
-  max-height: 48px !important;
-  max-width: 48px !important;
-  transition: height 0.3s ease, width 0.3s ease;
-}
+/* Loader badge steps aside when the video shows the full logo */
+#ploader > .flex { animation: loaderBadgeOut .5s ease 3.7s forwards; }
+@keyframes loaderBadgeOut { to { opacity: 0; } }
 
-@media (max-width: 1023px) {
-  #navbar img[src*="Logo.png"],
-  #navbar img[alt*="Logo"],
-  #navbar img[alt*="NEAT Construction"] {
-    height: 40px !important;
-    width: 40px !important;
-    max-height: 40px !important;
-    max-width: 40px !important;
-  }
+/* Side logo with a light sweep */
+.side-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(110deg, #111 42%, #9a9a9a 50%, #111 58%) 100% 0 / 300% 100%;
+  -webkit-mask: url("Assets/neat-logo-full.svg") center / contain no-repeat;
+  mask: url("Assets/neat-logo-full.svg") center / contain no-repeat;
+  animation: logoSweep 4s ease-in-out infinite;
 }
-
-footer img[src*="Logo.png"],
-footer img[alt*="Logo"] {
-  height: 64px !important;
-  width: 64px !important;
-  max-height: 64px !important;
-  max-width: 64px !important;
-  object-fit: cover !important;
-}
-
-#ploader img[src*="Logo.png"],
-#ploader img[alt*="Logo"] {
-  width: 64px !important;
-  height: 64px !important;
-  object-fit: cover !important;
-}
+html.dark .side-logo { background-image: linear-gradient(110deg, #fff 42%, #777 50%, #fff 58%); }
+@keyframes logoSweep { 0%, 30% { background-position: 100% 0; } 100% { background-position: 0 0; } }
 
 /* Floating Sticky Side Logo */
 #floating-side-logo-link {

@@ -126,8 +126,8 @@
     }
 
     // Logo images
-    await applyImg('img[alt="NEAT Logo"]', 'logo-light');
-    await applyImg('img[alt="NEAT Logo Dark"], img[alt="NEAT Logo Light"]', 'logo-dark');
+    await applyImg('img[alt="NEAT Logo"]', 'logo-light-v2');
+    await applyImg('img[alt="NEAT Logo Dark"], img[alt="NEAT Logo Light"]', 'logo-dark-v2');
   }
 
   // ── Apply home page ──
@@ -273,8 +273,8 @@
 
   // ── Apply logo from DB ──
   async function applyLogos() {
-    const lightUrl = await getImg('logo-light');
-    const darkUrl = await getImg('logo-dark');
+    const lightUrl = await getImg('logo-light-v2');
+    const darkUrl = await getImg('logo-dark-v2');
     if (lightUrl || darkUrl) {
       document.querySelectorAll('.nav-logo, .logo-img, img[alt="NEAT Logo"], .sidebar-logo img').forEach(el => {
         el.src = lightUrl || darkUrl;
@@ -293,15 +293,16 @@
     link.setAttribute('data-cursor', 'Home');
     link.setAttribute('title', 'Go to Home');
     
-    const img = document.createElement('img');
-    img.src = 'Assets/animate logo.gif';
-    img.alt = 'NEAT Floating Icon';
+    const img = document.createElement('span');
+    img.className = 'side-logo';
     
     link.appendChild(img);
     document.body.appendChild(link);
 
     const handleScroll = () => {
-      if (window.scrollY > 300) {
+      const footer = document.querySelector('footer');
+      const atFooter = footer && footer.getBoundingClientRect().top < window.innerHeight * 0.65;
+      if (window.scrollY > 300 && !atFooter) {
         link.classList.add('visible');
       } else {
         link.classList.remove('visible');
