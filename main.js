@@ -33,24 +33,21 @@ function hidePreloader() {
   }
 }
 
-// Trigger preloader hide after exactly 8 seconds (8000ms) or instantly if skipped
+// Trigger preloader hide once the logo animation has finished or instantly if skipped
 document.addEventListener('DOMContentLoaded', () => {
   const loader = document.getElementById('ploader');
   if (loader && loader.style.display !== 'none') {
-    setTimeout(hidePreloader, 8000); // Play video for 8 seconds
+    setTimeout(hidePreloader, 3500); // logo animation (3.1s) plus a short hold
   } else {
     hidePreloader(); // Hide and initialize immediately
   }
-});
-window.addEventListener('load', () => {
-  // Let the video play for the full duration of 8 seconds from DOMContentLoaded
 });
 setTimeout(() => {
   const loader = document.getElementById('ploader');
   if (loader && loader.style.display !== 'none') {
     hidePreloader();
   }
-}, 9000); // 9.0s absolute failsafe fallback
+}, 5000); // 5.0s absolute failsafe fallback
 
 
 // Realtime Theme Toggler
