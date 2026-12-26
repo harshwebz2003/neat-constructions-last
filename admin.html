@@ -639,7 +639,7 @@ td img{width:40px;height:40px;border-radius:var(--r-sm);object-fit:cover;border:
 .mob-nav-btn.active{color:var(--gold)}
 .mob-nav-btn.active svg{stroke:var(--gold)}
 @media(max-width:768px){.mob-bottom-nav{display:flex}}
-</style>}
+</style>
 
 </head>
 <body>
@@ -1226,10 +1226,7 @@ td img{width:40px;height:40px;border-radius:var(--r-sm);object-fit:cover;border:
         <div class="ph"><h1><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:12px;"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>Admin Settings</h1><p>Password, display preferences, and export options</p></div>
         <div class="g2">
           <div class="card"><div class="card-h"><div class="card-h-title">Change Password</div></div><div class="card-b">
-            <div class="fg"><label class="fl">Current Password</label><input class="fi" id="s-oldpass" type="password" placeholder="Enter current password"/></div>
-            <div class="fg"><label class="fl">New Password</label><input class="fi" id="s-newpass" type="password" placeholder="Enter new password"/></div>
-            <div class="fg"><label class="fl">Confirm New Password</label><input class="fi" id="s-confpass" type="password" placeholder="Confirm new password"/></div>
-            <button class="btn btn-primary" onclick="changePassword()">Update Password</button>
+            <p style="font-size:.85rem;color:var(--muted);line-height:1.7">For security the password is kept on the server, not in this page. To change it, update <b>ADMIN_PASSWORD</b> in Vercel (Settings → Environment Variables) and redeploy.</p>
           </div></div>
           <div class="card"><div class="card-h"><div class="card-h-title">Data Management</div></div><div class="card-b">
             <p style="font-size:.8rem;color:var(--muted);margin-bottom:16px">Export your configuration or reset to defaults</p>
@@ -1412,7 +1409,6 @@ let currentMediaKey = null;
 // ──────────────────────────────────────────
 const DEFAULT_CFG = {
   version:2,
-  auth:{ password:'neat@2026' },
   global:{
     phone:'+974 5050 7769', email:'info@neatqatar.com',
     address:'B-Ring Road, Al Mansurah, Doha, Qatar',
@@ -1523,22 +1519,47 @@ function showForgetPassword(e) {
   }
 }
 
-function doLogin() {
-  const pass = document.getElementById('login-pass').value;
-  const stored = cfg.auth?.password || DEFAULT_CFG.auth.password;
-  if (pass === stored) {
-    document.getElementById('login-screen').style.display = 'none';
-    document.getElementById('admin-app').style.display = 'flex';
-    toast('Welcome back! Logged in successfully.', 'success');
-  } else {
-    document.getElementById('login-err').style.display = 'block';
-  }
-}
-function doLogout() {
+function showLogin() {
   document.getElementById('admin-app').style.display = 'none';
   document.getElementById('login-screen').style.display = 'flex';
   document.getElementById('login-pass').value = '';
   document.getElementById('login-err').style.display = 'none';
+}
+function showApp() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('admin-app').style.display = 'flex';
+}
+// The password is checked on the server; nothing secret lives in this page.
+async function doLogin() {
+  const input = document.getElementById('login-pass');
+  const err = document.getElementById('login-err');
+  const btn = document.querySelector('.login-btn');
+  err.style.display = 'none';
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: input.value })
+    });
+    if (res.ok) {
+      input.value = '';
+      showApp();
+      toast('Welcome back! Logged in successfully.', 'success');
+      return;
+    }
+    const data = await res.json().catch(() => ({}));
+    err.textContent = '❌ ' + (data.error || 'Login failed. Please try again.');
+  } catch (e) {
+    err.textContent = '❌ Could not reach the server. Please try again.';
+  } finally {
+    btn.disabled = false;
+  }
+  err.style.display = 'block';
+}
+async function doLogout() {
+  try { await fetch('/api/logout', { method: 'POST' }); } catch (e) { /* cookie still expires */ }
+  showLogin();
 }
 document.getElementById('login-pass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
 
@@ -1549,7 +1570,7 @@ function loadConfig() {
   const raw = localStorage.getItem(CONFIG_KEY);
   cfg = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_CFG));
   // Ensure all keys exist
-  cfg.auth = cfg.auth || DEFAULT_CFG.auth;
+  delete cfg.auth; // left over from the old in-page login
   cfg.global = {...DEFAULT_CFG.global, ...cfg.global};
   cfg.pages = cfg.pages || {};
   for (const p of Object.keys(DEFAULT_CFG.pages)) {
@@ -1573,7 +1594,8 @@ function saveConfig() {
     body: JSON.stringify(cfg)
   })
   .then(res => {
-    if (!res.ok) console.error('Failed to sync config with backend server');
+    if (res.status === 401) { showLogin(); toast('Session expired. Please sign in again.', 'error'); }
+    else if (!res.ok) toast('Could not save to the server.', 'error');
   })
   .catch(err => {
     console.error('Error syncing config with backend server:', err);
@@ -2127,18 +2149,6 @@ function switchTab(panelId, tabId, btn) {
 // ──────────────────────────────────────────
 // SETTINGS
 // ──────────────────────────────────────────
-function changePassword() {
-  const old = document.getElementById('s-oldpass').value;
-  const nw = document.getElementById('s-newpass').value;
-  const conf = document.getElementById('s-confpass').value;
-  if (old !== (cfg.auth?.password || DEFAULT_CFG.auth.password)) { toast('Current password is incorrect!', 'error'); return; }
-  if (nw !== conf) { toast('New passwords do not match!', 'error'); return; }
-  if (nw.length < 6) { toast('Password must be at least 6 characters!', 'error'); return; }
-  cfg.auth.password = nw;
-  saveConfig(); toast('Password updated!', 'success');
-  ['s-oldpass','s-newpass','s-confpass'].forEach(i => document.getElementById(i).value='');
-}
-
 function exportConfig() {
   const blob = new Blob([JSON.stringify(cfg, null, 2)], {type:'application/json'});
   const a = document.createElement('a');
@@ -2156,6 +2166,7 @@ function importConfig(input) {
     try {
       const imported = JSON.parse(e.target.result);
       cfg = {...DEFAULT_CFG, ...imported};
+      delete cfg.auth;
       saveConfig(); refreshCounts();
       toast('Configuration imported!', 'success');
     } catch (err) {
@@ -2250,6 +2261,10 @@ async function init() {
   loadConfig();
   fillPanel('dashboard');
   refreshCounts();
+  try {
+    const res = await fetch('/api/session');
+    if (res.ok) showApp();
+  } catch (e) { /* stay on the login screen */ }
 }
 
 init();

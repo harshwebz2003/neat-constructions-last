@@ -122,11 +122,11 @@ tailwind.config={
 <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
 <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
 <link rel="dns-prefetch" href="//fonts.googleapis.com">
-<link rel="preload" href="style.css?v=1.5" as="style">
-<link rel="preload" href="main.js" as="script">
+<link rel="preload" href="style.css?v=1.6" as="style">
+<link rel="preload" href="main.js?v=1.6" as="script">
 
 <!-- EXTERNAL GLOBAL STYLESHEET -->
-<link rel="stylesheet" href="style.css?v=1.5">
+<link rel="stylesheet" href="style.css?v=1.6">
 </head>
 <body>
 
@@ -177,9 +177,6 @@ tailwind.config={
     })();
   </script>
 </div>
-
-<!-- Background Ambient Sound Loop -->
-<audio id="bg-audio" loop src="Assets/Sound.wav"></audio>
 
 <!-- GSAP Custom Cursor -->
 <div class="g-cursor" id="gcursor"></div>
@@ -254,7 +251,7 @@ tailwind.config={
                 <div class="text-[9px] text-dark/65 dark:text-white/50 leading-none mt-0.5">Exquisite home remodeling</div>
               </div>
             </a>
-            <a href="services.html#glass-mirror" class="flex gap-3 items-center p-2 rounded-xl hover:bg-gold/10 transition-colors">
+            <a href="services.html#glazing" class="flex gap-3 items-center p-2 rounded-xl hover:bg-gold/10 transition-colors">
               <span class="text-gold font-bold text-xs uppercase tracking-wider">03</span>
               <div>
                 <div class="text-[11px] font-bold text-dark dark:text-white">Glass &amp; Mirror Works</div>
@@ -306,8 +303,8 @@ tailwind.config={
   <div class="absolute inset-0 z-0 opacity-35 pointer-events-none"
        style="mask-image: linear-gradient(180deg, transparent, black 0%, black 70%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, black 0%, black 70%, transparent);">
     <video id="hero-bg-video" autoplay loop muted playsinline class="w-full h-full object-cover" style="object-position: center 30%;">
-      <source src="Assets/hero-portrait.mp4" type="video/mp4" media="(orientation: portrait)">
-      <source src="Assets/hero-wide.mp4" type="video/mp4">
+      <source src="Assets/hero-bg-portrait.mp4" type="video/mp4" media="(orientation: portrait)">
+      <source src="Assets/hero-bg-wide.mp4" type="video/mp4">
     </video>
     <script>
       (function() {
@@ -316,9 +313,9 @@ tailwind.config={
           var isPortrait = window.matchMedia('(orientation: portrait)').matches;
           var sources = video.getElementsByTagName('source');
           if (isPortrait) {
-            video.src = "Assets/hero-portrait.mp4";
+            video.src = "Assets/hero-bg-portrait.mp4";
           } else {
-            video.src = "Assets/hero-wide.mp4";
+            video.src = "Assets/hero-bg-wide.mp4";
           }
           video.load();
           video.play().catch(function(e) { console.log('Autoplay play prevented:', e); });
@@ -722,8 +719,8 @@ tailwind.config={
       </div><div>
         <div class="text-xs tracking-widest mb-5 uppercase" style="color:var(--dark)">Services</div>
         <a href="services.html#construction" class="ft-link block text-xs mb-2 text-dark/60 dark:text-white/50 hover:text-gold transition-colors">Commercial, Residential & Warehouse Construction</a>
-        <a href="services.html#renovations" class="ft-link block text-xs mb-2 text-dark/60 dark:text-white/50 hover:text-gold transition-colors">Renovations &amp; Fit-Out</a>
-        <a href="services.html#glass-mirror" class="ft-link block text-xs mb-2 text-dark/60 dark:text-white/50 hover:text-gold transition-colors">NEAT Glazing Solutions</a>
+        <a href="services.html#renovation" class="ft-link block text-xs mb-2 text-dark/60 dark:text-white/50 hover:text-gold transition-colors">Renovations &amp; Fit-Out</a>
+        <a href="services.html#glazing" class="ft-link block text-xs mb-2 text-dark/60 dark:text-white/50 hover:text-gold transition-colors">NEAT Glazing Solutions</a>
         <a href="services.html#hospitality" class="ft-link block text-xs mb-2 text-dark/60 dark:text-white/50 hover:text-gold transition-colors">Hospitality &amp; Manpower</a>
         <a href="contact.html" class="ft-link block text-xs mb-2 text-dark/60 dark:text-white/50 hover:text-gold transition-colors">Request a Quote</a>
       </div></div>
@@ -737,7 +734,7 @@ tailwind.config={
 </footer>
 
 <!-- CORE JAVASCRIPT ASSETS -->
-<script src="main.js" defer></script>
+<script src="main.js?v=1.6" defer></script>
 
 <script>
 function initMobileMarquees() {
@@ -886,7 +883,20 @@ function initAllAnimations() {
           if (title.includes('EXCELLENCE') && !title.includes('EXCELLENCE,')) {
             title = title.replace('EXCELLENCE', 'EXCELLENCE,');
           }
-          heroHeading.innerHTML = title;
+          // Only line breaks and styled spans are kept, so stored data can never inject code
+          const parsed = new DOMParser().parseFromString(title, 'text/html').body;
+          parsed.querySelectorAll('script,style,iframe,object,embed').forEach(n => n.remove());
+          const copy = (from, to) => from.childNodes.forEach(n => {
+            if (n.nodeType === 3) { to.append(n.textContent); return; }
+            if (n.nodeType !== 1) return;
+            if (n.tagName === 'BR') { to.append(document.createElement('br')); return; }
+            const span = document.createElement('span');
+            span.className = n.className;
+            copy(n, span);
+            to.append(span);
+          });
+          heroHeading.textContent = '';
+          copy(parsed, heroHeading);
         }
       }
       if(data.heroSub) {
@@ -901,7 +911,7 @@ function initAllAnimations() {
       }
 
       // 1. Hero Background Image එක Live මාරු කිරීම
-      if(data.heroBgImage) {
+      if(/^https:\/\/[^'"()\s]+$/.test(data.heroBgImage || '')) {
         const heroSection = document.getElementById('hero');
         if(heroSection) {
           heroSection.style.backgroundImage = `url('${data.heroBgImage}')`;
@@ -915,12 +925,10 @@ function initAllAnimations() {
       }
       
       // 2. Construction Section Image එක Live මාරු කිරීම
-      if(data.constructionImage) {
+      if(/^https:\/\//.test(data.constructionImage || '')) {
         const constImg = document.getElementById('construction-img');
         if(constImg) constImg.src = data.constructionImage;
       }
-      
-      console.log("NEAT Web Data Synced Real-time!", data);
     }
   });
 </script>

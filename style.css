@@ -1351,3 +1351,6 @@ html.dark .side-logo { background-image: linear-gradient(110deg, #fff 42%, #777 
 
   .wa-float { width: 52px; height: 52px; bottom: calc(18px + env(safe-area-inset-bottom)); }
 }
+
+/* Linked service cards stop below the fixed navbar */
+.sv-card[id] { scroll-margin-top: 110px; }

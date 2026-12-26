@@ -448,3 +448,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// Links such as services.html#renovation: land on the card once the layout has settled
+window.addEventListener('load', () => {
+  if (location.hash.length < 2) return;
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 700);
+});
