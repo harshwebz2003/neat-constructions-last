@@ -1,4 +1,6 @@
 
+#logo-stage { display: none; }
+
 /* ==========================================================================
    NEAT Construction & Hospitality Services
    Global Stylesheet - style.css
@@ -1283,6 +1285,9 @@ html.dark .side-logo { background-image: linear-gradient(110deg, #fff 42%, #777 
   }
   #hero .hero-sub { font-size: 1.05rem !important; line-height: 1.6 !important; color: #c9c9cf !important; }
   #hero .space-y-8 > * + * { margin-top: 1.5rem !important; }
+  #hero #logo-stage { display: block; height: 128px; margin-top: .75rem !important; }
+  #hero #logo-stage + div { margin-top: .75rem !important; }
+  #hero > .opacity-35 { opacity: .5 !important; overflow: hidden; }
   #hero .rounded-3xl { padding: 1.5rem !important; }
   #hero .rounded-3xl .h-12.w-12 { flex: none; }
   #hero .rounded-3xl .mb-8 { margin-bottom: 1.5rem !important; }

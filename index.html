@@ -122,11 +122,11 @@ tailwind.config={
 <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
 <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
 <link rel="dns-prefetch" href="//fonts.googleapis.com">
-<link rel="preload" href="style.css?v=1.6" as="style">
+<link rel="preload" href="style.css?v=1.7" as="style">
 <link rel="preload" href="main.js?v=1.6" as="script">
 
 <!-- EXTERNAL GLOBAL STYLESHEET -->
-<link rel="stylesheet" href="style.css?v=1.6">
+<link rel="stylesheet" href="style.css?v=1.7">
 </head>
 <body>
 
@@ -135,7 +135,7 @@ tailwind.config={
   <!-- Background Video for Preloader -->
   <div class="absolute inset-0 z-0 pointer-events-none">
     <video id="ploader-video" autoplay loop muted playsinline class="w-full h-full object-cover">
-      <source src="Assets/hero-wide.mp4" type="video/mp4">
+      <source src="Assets/hero-reveal-wide.mp4" type="video/mp4">
     </video>
     <div class="absolute inset-0 bg-black/60"></div>
   </div>
@@ -167,9 +167,9 @@ tailwind.config={
       if (video) {
         var isPortrait = window.matchMedia('(orientation: portrait)').matches;
         if (isPortrait) {
-          video.src = "Assets/hero-portrait.mp4";
+          video.src = "Assets/hero-reveal-portrait.mp4";
         } else {
-          video.src = "Assets/hero-wide.mp4";
+          video.src = "Assets/hero-reveal-wide.mp4";
         }
         video.load();
         video.play().catch(function(e) { console.log('Preloader autoplay prevented:', e); });
@@ -303,8 +303,8 @@ tailwind.config={
   <div class="absolute inset-0 z-0 opacity-35 pointer-events-none"
        style="mask-image: linear-gradient(180deg, transparent, black 0%, black 70%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, black 0%, black 70%, transparent);">
     <video id="hero-bg-video" autoplay loop muted playsinline class="w-full h-full object-cover" style="object-position: center 30%;">
-      <source src="Assets/hero-bg-portrait.mp4" type="video/mp4" media="(orientation: portrait)">
-      <source src="Assets/hero-bg-wide.mp4" type="video/mp4">
+      <source src="Assets/hero-reveal-phone.mp4" type="video/mp4" media="(orientation: portrait)">
+      <source src="Assets/hero-reveal-wide.mp4" type="video/mp4">
     </video>
     <script>
       (function() {
@@ -313,13 +313,31 @@ tailwind.config={
           var isPortrait = window.matchMedia('(orientation: portrait)').matches;
           var sources = video.getElementsByTagName('source');
           if (isPortrait) {
-            video.src = "Assets/hero-bg-portrait.mp4";
+            video.src = "Assets/hero-reveal-phone.mp4";
           } else {
-            video.src = "Assets/hero-bg-wide.mp4";
+            video.src = "Assets/hero-reveal-wide.mp4";
           }
           video.load();
           video.play().catch(function(e) { console.log('Autoplay play prevented:', e); });
         }
+      })();
+
+      // Centre the video's logo on the open space above the buttons (phones)
+      (function() {
+        var video = document.getElementById('hero-bg-video');
+        function place() {
+          var stage = document.getElementById('logo-stage');
+          var box = video.parentElement;
+          if (!stage || !stage.offsetHeight) { video.style.cssText = 'object-position: center 30%;'; return; }
+          var b = box.getBoundingClientRect(), r = stage.getBoundingClientRect();
+          var y = r.top + r.height / 2 - b.top;
+          var h = 2 * Math.max(y, b.height - y);
+          video.style.cssText = 'position:absolute;left:0;object-position:center;height:' + h + 'px;top:' + (y - h / 2) + 'px;';
+        }
+        document.addEventListener('DOMContentLoaded', place);
+        window.addEventListener('load', place);
+        window.addEventListener('resize', place);
+        if (window.ResizeObserver) document.addEventListener('DOMContentLoaded', function() { new ResizeObserver(place).observe(document.getElementById('hero')); });
       })();
     </script>
   </div>
@@ -345,6 +363,9 @@ tailwind.config={
           <span class="w-8 h-[1px] bg-gold/50"></span>
           #WeAreNeat
         </p>
+
+        <!-- Phone only: open space where the animated logo appears -->
+        <div id="logo-stage" aria-hidden="true"></div>
 
         <div class="animate-fade-in delay-400 flex flex-col sm:flex-row gap-4">
           <a href="#portfolio" class="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-zinc-950 transition-all hover:scale-[1.02] hover:bg-zinc-200 active:scale-[0.98]">

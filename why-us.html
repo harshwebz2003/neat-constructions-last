@@ -117,12 +117,12 @@ tailwind.config={
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
 <!-- EXTERNAL GLOBAL STYLESHEET -->
-<link rel="stylesheet" href="style.css?v=1.6">
+<link rel="stylesheet" href="style.css?v=1.7">
 <!-- Performance Resource Hints -->
 <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
 <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
 <link rel="dns-prefetch" href="//fonts.googleapis.com">
-<link rel="preload" href="style.css?v=1.6" as="style">
+<link rel="preload" href="style.css?v=1.7" as="style">
 <link rel="preload" href="main.js?v=1.6" as="script">
 </head>
 <body>
@@ -132,7 +132,7 @@ tailwind.config={
   <!-- Background Video for Preloader -->
   <div class="absolute inset-0 z-0 pointer-events-none">
     <video id="ploader-video" autoplay loop muted playsinline class="w-full h-full object-cover">
-      <source src="Assets/hero-wide.mp4" type="video/mp4">
+      <source src="Assets/hero-reveal-wide.mp4" type="video/mp4">
     </video>
     <div class="absolute inset-0 bg-black/60"></div>
   </div>
@@ -164,9 +164,9 @@ tailwind.config={
       if (video) {
         var isPortrait = window.matchMedia('(orientation: portrait)').matches;
         if (isPortrait) {
-          video.src = "Assets/hero-portrait.mp4";
+          video.src = "Assets/hero-reveal-portrait.mp4";
         } else {
-          video.src = "Assets/hero-wide.mp4";
+          video.src = "Assets/hero-reveal-wide.mp4";
         }
         video.load();
         video.play().catch(function(e) { console.log('Preloader autoplay prevented:', e); });
