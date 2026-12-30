@@ -1,0 +1,21 @@
+/* Shows sitemap.xml as a tree when a person opens it. Search engines ignore this file. */
+@namespace image url("http://www.google.com/schemas/sitemap-image/1.1");
+urlset{display:block;max-width:760px;margin:0 auto;padding:32px 20px 60px;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:#111;background:#fff}
+urlset::before{content:"NEAT Qatar site map";display:block;font-size:30px;font-weight:700}
+urlset::after{content:"This file is for search engines. Clickable version: neat-construction.com/sitemap.html";display:block;margin-top:28px;font-size:15px;color:#555}
+url{display:block;position:relative;margin:14px 0 0 28px;padding:12px 16px;border:1px solid #d8d4c8;border-left:4px solid #c39a35}
+url::before{display:block;font-size:19px;font-weight:650}
+url:nth-child(1){margin-left:0;background:#111;color:#fff;border-color:#111}
+url:nth-child(n+4):nth-child(-n+7){margin-left:60px;border-left-color:#111}
+loc{display:block;font-size:14px;overflow-wrap:anywhere;opacity:.75}lastmod{display:block;font-size:13px;opacity:.6}lastmod::before{content:"Updated "}
+image|image{display:none}
+url:nth-child(1)::before{content:"Home"}
+url:nth-child(2)::before{content:"About"}
+url:nth-child(3)::before{content:"Services"}
+url:nth-child(4)::before{content:"Construction"}
+url:nth-child(5)::before{content:"Renovation & Fit-Out"}
+url:nth-child(6)::before{content:"Glass & Glazing"}
+url:nth-child(7)::before{content:"Hospitality & Manpower"}
+url:nth-child(8)::before{content:"Why Us"}
+url:nth-child(9)::before{content:"Projects"}
+url:nth-child(10)::before{content:"Contact"}

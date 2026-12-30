@@ -1,47 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="/sitemap.css"?>
+<!-- Tree: Home > About, Services (Construction, Renovation, Glazing, Hospitality), Why Us, Projects, Contact. Clickable version: /sitemap.html -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.neat-construction.com/</loc>
-    <lastmod>2026-07-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://www.neat-construction.com/favicon.png</image:loc>
-      <image:title>NEAT Construction &amp; Hospitality Services Logo</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.neat-construction.com/favicon.ico</image:loc>
-      <image:title>NEAT Construction &amp; Hospitality Services Favicon</image:title>
-    </image:image>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.neat-construction.com/Assets/neat-share.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.neat-construction.com/about.html</loc>
-    <lastmod>2026-06-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.neat-construction.com/services.html</loc>
-    <lastmod>2026-06-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.neat-construction.com/construction.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.neat-construction.com/Assets/svc-construction.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.neat-construction.com/renovation-fit-out.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.neat-construction.com/Assets/svc-renovation.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.neat-construction.com/glazing.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.neat-construction.com/Assets/svc-glazing.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.neat-construction.com/Assets/extracted_img_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.neat-construction.com/Assets/mirror_art_live.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.neat-construction.com/Assets/extracted_img_27.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.neat-construction.com/Assets/extracted_img_12.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.neat-construction.com/hospitality-manpower.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.neat-construction.com/Assets/svc-hospitality.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.neat-construction.com/why-us.html</loc>
-    <lastmod>2026-06-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.neat-construction.com/projects.html</loc>
-    <lastmod>2026-06-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.neat-construction.com/Assets/project1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.neat-construction.com/Assets/project2.png</image:loc></image:image>
+    <image:image><image:loc>https://www.neat-construction.com/Assets/project3.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.neat-construction.com/contact.html</loc>
-    <lastmod>2026-06-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

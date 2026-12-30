@@ -62,7 +62,6 @@ app.use((req, res, next) => {
     const bypassPaths = [
       '/robots.txt',
       '/sitemap.xml',
-      '/sitemap-neatqatar.xml',
       '/site.webmanifest',
       '/favicon.ico',
       '/favicon.png',
@@ -88,77 +87,22 @@ app.get('/site.webmanifest', (req, res) => {
   res.sendFile(path.join(__dirname, 'site.webmanifest'));
 });
 
-// Dynamic sitemap.xml for multiple domains (neatqatar.com and neatconstruction.com)
-app.get('/sitemap.xml', (req, res) => {
-  const host = req.get('host') || 'www.neat-construction.com';
-  let domain = 'www.neat-construction.com';
-  if (host.includes('neatqatar.com')) {
-    domain = 'www.neatqatar.com';
-  }
-  
-  res.header('Content-Type', 'application/xml');
-  res.send(`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>https://${domain}/</loc>
-    <lastmod>2026-07-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://${domain}/favicon.png</image:loc>
-      <image:title>NEAT Construction &amp; Hospitality Services Logo</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://${domain}/favicon.ico</image:loc>
-      <image:title>NEAT Construction &amp; Hospitality Services Favicon</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://${domain}/about.html</loc>
-    <lastmod>2026-06-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://${domain}/services.html</loc>
-    <lastmod>2026-06-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://${domain}/why-us.html</loc>
-    <lastmod>2026-06-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://${domain}/projects.html</loc>
-    <lastmod>2026-06-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://${domain}/contact.html</loc>
-    <lastmod>2026-06-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-</urlset>`);
-});
+// sitemap.xml and robots.txt come from their files and always list the main address
+for (const [file, type] of [['sitemap.xml', 'application/xml; charset=utf-8'], ['robots.txt', 'text/plain; charset=utf-8']]) {
+  app.get('/' + file, (req, res) => {
+    const body = fs.readFileSync(path.join(__dirname, file), 'utf8');
+    res.set('Content-Type', type).send(body);
+  });
+}
 
-// Dynamic robots.txt
-app.get('/robots.txt', (req, res) => {
-  const host = req.get('host') || 'www.neat-construction.com';
-  let domain = 'www.neat-construction.com';
-  if (host.includes('neatqatar.com')) {
-    domain = 'www.neatqatar.com';
-  }
-  
-  res.header('Content-Type', 'text/plain');
-  res.send(`User-agent: *
-Allow: /
-Sitemap: https://${domain}/sitemap.xml`);
+// One address per page: /index.html -> /, /about -> /about.html
+app.get(['/404', '/404.html'], (req, res) => res.status(404).sendFile(path.join(__dirname, '404.html')));
+app.get('/index.html', (req, res) => res.redirect(301, '/'));
+app.get('/:page([a-z0-9-]+)', (req, res, next) => {
+  const known = fs.existsSync(path.join(__dirname, req.params.page + '.html')) && req.params.page !== '404';
+  return known ? res.redirect(301, `/${req.params.page}.html`) : next();
 });
+app.use(['/admin.html', '/thank-you.html'], (req, res, next) => { res.set('X-Robots-Tag', 'noindex'); next(); });
 
 // Server-side files are never public
 app.use((req, res, next) => {
@@ -310,12 +254,10 @@ app.post('/api/quotations', (req, res) => {
     });
   });
 });
-// Catch-all route to serve index.html for frontend routing fallback
+// Unknown addresses get a real 404 so search engines do not index them
 app.get('*', (req, res, next) => {
-  if (req.path.startsWith('/api/')) {
-    return next();
-  }
-  res.sendFile(path.join(__dirname, 'index.html'));
+  if (req.path.startsWith('/api/')) return next();
+  res.status(404).sendFile(path.join(__dirname, '404.html'));
 });
 
 if (require.main === module) {

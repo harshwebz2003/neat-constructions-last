@@ -1,4 +1,5 @@
+# Search engines and AI assistants are welcome to read every public page.
 User-agent: *
 Allow: /
+
 Sitemap: https://www.neat-construction.com/sitemap.xml
-Sitemap: https://www.neatqatar.com/sitemap-neatqatar.xml
